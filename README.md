@@ -1,6 +1,6 @@
 # 社科研究工具下载
 
-两套工具用于练习经济学论文读稿和文献综述。压缩包内附源文件、运行说明和虚构材料。点击下表链接即可下载，解压后请保留隐藏目录。
+四套工具涵盖论文审稿、文献综述、面板核查和回归结果展示。压缩包内附源文件、运行说明和虚构材料。点击下表链接即可下载，解压后请保留隐藏目录。两个实证工具只需 Python 3.10 或更新版本，无需联网。
 
 [下载全部工具（ZIP）](./Research-Skills.zip?raw=true)
 
@@ -8,6 +8,34 @@
 | --- | --- | --- |
 | JICEP 论文审稿，基于 7f18798 的课堂版 | [下载审稿工具](./jicep-review.zip?raw=true) | 从两页虚构论文中找出两处证据与结论不符的地方 |
 | review-gen V4.1，课堂改进版 | [下载综述工具](./review-gen.zip?raw=true) | 在三条模拟文献记录中识别重复，说明纳入和排除理由 |
+| FOMC 事件面板核查 1.0 | [下载面板工具](./fomc-panel-audit.zip?raw=true) | 在九行虚构面板中核对联合主键、事前测量和跨期样本 |
+| 行业汇率暴露动态响应图 1.0 | [下载绘图工具](./fx-response-plot.zip?raw=true) | 分开显示三组估计值与区间，标明未估计的交易日 |
+
+## FOMC 事件面板核查
+
+在解压后的 fomc-panel-audit 目录运行以下命令。
+
+    python scripts/audit.py assets/panel.csv --require STMT --out demo-audit
+
+检查 audit.json、issues.csv 和 by_horizon.csv。九行练习中应有五行符合条件，其余四行涉及重复、同日测量或缺失。各列的缺失可能重叠，按受影响的记录数核算样本损失。脚本只读原表，重复运行请给新的输出目录。
+
+设计参考 [Awesome Econ AI Community 的 python-panel-data 1.0.0](https://github.com/meleantonio/awesome-econ-ai-stuff)。在面板标识和缺失诊断思路上增加公告日、行业和期限的联合检查、BetaDate 严格早于公告的要求，以及跨期限共同样本比对。代码和示例独立编写。
+
+## 行业汇率暴露动态响应图
+
+在解压后的 fx-response-plot 目录运行以下命令。
+
+    python scripts/plot.py assets/estimates.csv --horizons 0,1,3,5 --out demo-plot
+
+用浏览器打开 demo-plot/index.html，在三组交互项间切换。也可以直接查看 assets/example-output/ 中的示范结果。每个模型与交互项组合单独生成一幅 SVG。区间直接读取输入表，脚本不做回归。默认置信水平标签为 95%，应按原表调整。
+
+下图只使用虚构练习数据，h = 3 未估计。
+
+![虚构数据中的交互项及置信区间](./example-intervals.svg)
+
+设计参考 [aj-geddes 的 Data Visualization](https://github.com/aj-geddes/useful-ai-prompts)。借鉴分组与统一量尺的思路，独立实现区间核对、缺期提示、离线筛选和矢量图导出。
+
+两个工具均可将含 SKILL.md 的目录放到项目 .agents/skills/ 下使用。操作示例和各字段定义见对应的 SKILL.md。
 
 ## JICEP 论文审稿
 
